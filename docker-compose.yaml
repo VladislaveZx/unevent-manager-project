@@ -1,0 +1,71 @@
+services:
+  # База для Authentication Service
+  authentication-db:
+    image: postgres:16
+    container_name: authentication-service-db
+    environment:
+      POSTGRES_DB: authentication-db
+      POSTGRES_USER: authentication_user
+      POSTGRES_PASSWORD: authentication_password
+    ports:
+      - "5433:5432"
+    networks:
+      - app-network
+
+  # База для Authorization Service
+  authorization-db:
+    image: postgres:16
+    container_name: authorization-service-db
+    environment:
+      POSTGRES_DB: authorization-db
+      POSTGRES_USER: authorization_user
+      POSTGRES_PASSWORD: authorization_password
+    ports:
+      - "5434:5432"
+    networks:
+      - app-network
+
+  # База для Profile Service
+  profile-db:
+    image: postgres:16
+    container_name: profile-service-db
+    environment:
+      POSTGRES_DB: profile-db
+      POSTGRES_USER: profile_user
+      POSTGRES_PASSWORD: profile_password
+    ports:
+      - "5435:5432"
+    networks:
+      - app-network
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:5.5.0
+    hostname: zookeeper
+    container_name: zookeeper
+    ports:
+      - "2182:2182"
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2182
+      ZOOKEEPER_TICK_TIME: 2000
+  broker:
+    image: confluentinc/cp-kafka:5.5.0
+    hostname: broker
+    container_name: broker
+    depends_on:
+      - zookeeper
+    ports:
+      - "29092:29092"
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: 'zookeeper_t1:2182'
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://broker_t1:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 2
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+
+networks:
+  app-network:
+    driver: bridge

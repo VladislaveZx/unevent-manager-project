@@ -4,10 +4,11 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>ru.vladislav.bekrenev</groupId>
-  <artifactId>unevent-manager</artifactId>
+  <artifactId>event-manager</artifactId>
   <version>1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
 
-  <name>unevent-manager</name>
+  <name>event-manager</name>
   <!-- FIXME change it to the project's website -->
   <url>http://www.example.com</url>
 
@@ -87,4 +88,12 @@
       </plugins>
     </pluginManagement>
   </build>
+
+  <modules>
+    <module>authorization-service</module>
+    <module>profile-servicee</module>
+    <module>eureka-server</module>
+    <module>authentication-service</module>
+  </modules>
+
 </project>
